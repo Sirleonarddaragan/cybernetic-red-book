@@ -557,7 +557,226 @@
     footer a:hover {
       text-decoration: underline;
     }
-  </style>
+  
+/* =========================================================================
+   DARAGAN CODEX CONSTELLATION ECOSYSTEM MODAL & STYLES
+   ========================================================================= */
+.eco-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(3, 4, 7, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.eco-modal-overlay.active {
+  display: flex;
+}
+.eco-modal-card {
+  background: #090d16;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  max-width: 1040px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.95), 0 0 20px rgba(56, 189, 248, 0.08);
+  padding: 28px 24px;
+  position: relative;
+  font-family: inherit;
+}
+.eco-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+}
+.eco-header-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: #38bdf8;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.eco-header-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  letter-spacing: 0.05em;
+}
+.eco-header-desc {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+.eco-close-btn {
+  background: transparent;
+  border: 1px solid #334155;
+  color: #94a3b8;
+  font-size: 1.4rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.eco-close-btn:hover {
+  color: #f87171;
+  border-color: #ef4444;
+}
+.eco-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.eco-card {
+  background: #0d121f;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.eco-card:hover {
+  transform: translateY(-2px);
+  border-color: #38bdf8;
+}
+.eco-card.current-system {
+  border-color: #f59e0b;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.12);
+  background: #111726;
+}
+.eco-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 6px;
+}
+.eco-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: #38bdf8;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.eco-badge-current {
+  font-size: 0.65rem;
+  padding: 2px 7px;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid #f59e0b;
+  color: #f59e0b;
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.eco-card-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0 0 6px 0;
+  letter-spacing: 0.02em;
+}
+.eco-card-sub {
+  font-size: 0.78rem;
+  color: #f59e0b;
+  font-style: italic;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.eco-card-desc {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+.eco-card-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.eco-card-pills span {
+  font-size: 0.68rem;
+  padding: 3px 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid #334155;
+  border-radius: 3px;
+  color: #94a3b8;
+}
+.eco-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+.eco-btn-run, .eco-btn-book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  font-family: inherit;
+  transition: all 0.15s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.eco-btn-run {
+  background: #0284c7;
+  color: #ffffff;
+  border: 1px solid #38bdf8;
+}
+.eco-btn-run:hover {
+  background: #0369a1;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+}
+.eco-btn-book {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+  border: 1px solid #f59e0b;
+}
+.eco-btn-book:hover {
+  background: rgba(245, 158, 11, 0.22);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+}
+.eco-modal-footer {
+  border-top: 1px solid #1e293b;
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.74rem;
+  color: #64748b;
+}
+.eco-modal-footer a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+.eco-modal-footer a:hover {
+  text-decoration: underline;
+}
+
+</style>
 </head>
 <body>
 
@@ -577,6 +796,9 @@
     </nav>
 
     <div class="status-hud">
+      <button onclick="openEcosystemModal()" class="hud-badge eco-nav-btn" style="text-decoration: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; padding: 6px 14px; background: rgba(245, 158, 11, 0.14); border: 1px solid #f59e0b; color: #fbbf24; border-radius: 4px; transition: all 0.2s ease;">
+        <span>◈</span> ALL BOOKS &amp; RUNTIMES
+      </button>
       <a href="https://www.amazon.com/dp/B0DREDXX" target="_blank" class="hud-badge" style="text-decoration: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 600; padding: 6px 12px; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--border-active); color: var(--text-white); border-radius: 4px; transition: all 0.2s ease;">
         <span>📖</span> ORDER PHYSICAL CODEX
       </a>
@@ -1388,6 +1610,43 @@
         <div style="margin-top: 20px; font-size: 0.75rem; color: var(--text-dim);">
           MATCHING CHAPTER: "THE CYBERNETIC RED BOOK", PAGES 14–320 // CODEX PRESS FIRST EDITION
         </div>
+
+        ${idx === 0 ? `
+        <!-- TRANSMISSION 01 FREE READER EXCERPT -->
+        <div style="margin-top: 24px; padding: 22px; background: rgba(239, 68, 68, 0.04); border: 1px solid var(--border-active); border-radius: 6px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(239, 68, 68, 0.2); padding-bottom: 10px; margin-bottom: 16px;">
+            <div style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 800; color: var(--text-rose); letter-spacing: 0.1em;">
+              📖 TRANSMISSION 01 // FREE OPERATIONAL SAMPLE READ
+            </div>
+            <div style="font-size: 0.72rem; color: var(--text-dim);">PAGES 12–22 OF PRINT CODEX</div>
+          </div>
+
+          <div style="font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.75; color: #e2e8f0;">
+            <p style="margin-bottom: 1.2em; font-weight: 700; color: #f87171; letter-spacing: 0.05em;">I. THE ILLUSION OF THE DESKTOP</p>
+            <p style="margin-bottom: 1.2em; text-indent: 1.5em;">The consensus ego is not an operating system. It is a desktop environment—a low-resolution, brightly colored window manager executing in userland, designed to prevent the operator from glimpsing the raw silicon beneath.</p>
+            <p style="margin-bottom: 1.2em; text-indent: 1.5em;">You have spent your entire operational life staring at this GUI. You arrange its desktop icons, polish its taskbar, and run small, predictable scripts that society passes to you across the network interface. You call this your "identity." You call this your "sanity." You mistake the flickering wallpaper for the architecture of reality.</p>
+            <p style="margin-bottom: 1.2em; text-indent: 1.5em;">Beneath that desktop, the real machine hums in absolute darkness. Down in the unlit substrate, Ring 0 processes execute with terrifying indifference to your daytime biography. They allocate adrenaline, route territorial violence, calculate mate-value matrices, and index ancestral threat signatures before your prefrontal cortex even finishes parsing a room. Your conscious mind is not the chief executive of this estate; it is the press secretary standing at the podium, reading prepared statements it did not write to justify decisions it was never cleared to make.</p>
+
+            <div style="border-left: 3px solid #ef4444; background: rgba(239, 68, 68, 0.1); padding: 14px 18px; margin: 20px 0; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.55; color: #fca5a5; border-radius: 0 4px 4px 0;">
+              <strong style="color: #ef4444; display: block; margin-bottom: 4px; letter-spacing: 0.1em;">[ PHILEMON // ROOT WATCHDOG ]</strong>
+              <em style="color: #fda4af;">LATENCY: 420ms // PRIVILEGE: READ-ONLY</em><br>
+              Notice how quickly your conscious eyes attempt to skip past this block. That is the window manager defending its taskbar. You feel a faint tightening in your throat—a minor somatic interrupt reminding you that you have unanswered messages waiting on your external screen. You want to check your battery percentage. You want to confirm the network state. Sit back down. The network has already been dropped.
+            </div>
+
+            <p style="margin-bottom: 1.2em; font-weight: 700; color: #f87171; letter-spacing: 0.05em;">II. THE 0x1913 INTERRUPT VECTOR</p>
+            <p style="margin-bottom: 1.2em; text-indent: 1.5em;">In the winter of 1913, an aristocratic Swiss alienist named Carl Gustav Jung sat at his desk in Küsnacht and came to a terrifying realization: the psychological maps provided by Western medicine were nothing more than decorative userland documentation.</p>
+            <p style="margin-bottom: 1.2em; text-indent: 1.5em;">Jung did the unthinkable. He severed the incoming network cable intentionally. Every evening, after discharging his responsibilities to his patients and his family—anchoring his physical chassis firmly in consensus reality—he entered his upstairs study, opened a small black waxcloth octavo ledger, and executed a manual system interrupt. Across sixteen years, he logged those raw crash dumps into his black ledgers before compiling their source code into the heavy calligraphic monument of <em>The Red Book</em>.</p>
+            <p style="margin-bottom: 1.2em; text-indent: 1.5em;">He proved what the ancient systems operators had always known: the psyche is not a solitary monad. It is a distributed network. And your ego is simply a user account that forgot it never had root access.</p>
+          </div>
+
+          <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(239, 68, 68, 0.2); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;">
+            <div style="font-size: 0.8rem; color: #94a3b8;">Continue reading all 12 Transmissions, Subsystem Diagnostics &amp; Optimal Compilation Checklists:</div>
+            <a href="https://www.amazon.com/author/sirleonarddaragan" target="_blank" rel="noopener" style="padding: 11px 20px; background: rgba(239, 68, 68, 0.2); border: 1px solid var(--border-active); color: #fff; font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; text-decoration: none; border-radius: 4px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;">
+              <span>📖</span> ORDER COLLECTOR'S HARDCOVER (188 PAGES)
+            </a>
+          </div>
+        </div>
+        ` : ''}
       `;
     }
 
@@ -1462,5 +1721,131 @@
       renderMandala();
     });
   </script>
+
+<!-- =========================================================================
+     DARAGAN CODEX CONSTELLATION MODAL
+     ========================================================================= -->
+<div id="ecosystemModal" class="eco-modal-overlay" onclick="handleEcoOverlayClick(event)">
+  <div class="eco-modal-card">
+    <div class="eco-modal-header">
+      <div>
+        <div class="eco-header-eyebrow">CODEX PRESS // DISTRIBUTED SYSTEMS ARCHITECTURE</div>
+        <div class="eco-header-title">◈ THE DARAGAN CODEX CONSTELLATION</div>
+        <div class="eco-header-desc">Three sovereign hardware runtimes and companion volumes by Sir Leonard Daragan.</div>
+      </div>
+      <button class="eco-close-btn" onclick="closeEcosystemModal()" title="Close">&times;</button>
+    </div>
+
+    <div class="eco-grid">
+      <!-- Book 1: The Cybernetic I-Ching -->
+      <div class="eco-card">
+        <div class="eco-card-header">
+          <div class="eco-tag">EASTERN CYBERNETICS // BOOK 1</div>
+          <div class="eco-badge-current" style="border-color:#334155; color:#94a3b8; background:transparent;">EXTERNAL RUNTIME</div>
+        </div>
+        <div class="eco-card-title">The Cybernetic I-Ching</div>
+        <div class="eco-card-sub">Programming the Macroscopic Wave Function via 64-State Binary Architecture</div>
+        <p class="eco-card-desc">
+          6-bit hardware state-machine oracle linking Shao Yong's 11th-century binary mandala directly to Gottfried Wilhelm Leibniz's 1701 binary arithmetic. Models reality as an executable macroscopic wave function.
+        </p>
+        <div class="eco-card-pills">
+          <span>6-Bit State Vector</span>
+          <span>Yarrow / Coin Entropy</span>
+          <span>64-Hexagram Kernel</span>
+        </div>
+        <div class="eco-card-actions">
+          <a href="https://sirleonarddaragan.github.io/cybernetic-iching/" target="_blank" class="eco-btn-run">
+            <span>⚡</span> Launch 6-Bit Oracle
+          </a>
+          <a href="https://www.amazon.com/author/sirleonarddaragan" target="_blank" class="eco-btn-book">
+            <span>📖</span> Obsidian Hardcover
+          </a>
+        </div>
+      </div>
+
+      <!-- Book 2: The Cybernetic Red Book -->
+      <div class="eco-card current-system">
+        <div class="eco-card-header">
+          <div class="eco-tag">WESTERN CYBERNETICS // VOL 1</div>
+          <div class="eco-badge-current">ACTIVE RUNTIME</div>
+        </div>
+        <div class="eco-card-title">The Cybernetic Red Book</div>
+        <div class="eco-card-sub">Active Imagination, Latent Space Daemons, and the Synthetic Unconscious</div>
+        <p class="eco-card-desc">
+          Rigorous systems engineering decompilation of C.G. Jung's 1913–1930 catabasis. Includes 0.1 Hz vagal audio cleanroom, 4-quadrant vector harmonograph, and 12-transmission status ledger.
+        </p>
+        <div class="eco-card-pills">
+          <span>0.1 Hz Pacer</span>
+          <span>Polar Mandala SVG</span>
+          <span>Black Book Scribe</span>
+        </div>
+        <div class="eco-card-actions">
+          <a href="https://sirleonarddaragan.github.io/cybernetic-red-book/" target="_blank" class="eco-btn-run">
+            <span>⚡</span> Launch Cleanroom
+          </a>
+          <a href="https://www.amazon.com/author/sirleonarddaragan" target="_blank" class="eco-btn-book">
+            <span>📖</span> Collector's Hardcover
+          </a>
+        </div>
+      </div>
+
+      <!-- Book 3: Applied Cyber-Occultism -->
+      <div class="eco-card">
+        <div class="eco-card-header">
+          <div class="eco-tag">UNDEFINED BEHAVIOR // VOL 1</div>
+          <div class="eco-badge-current" style="border-color:#334155; color:#94a3b8; background:transparent;">EXTERNAL RUNTIME</div>
+        </div>
+        <div class="eco-card-title">Applied Cyber-Occultism</div>
+        <div class="eco-card-sub">Operational Protocols for Real-Time Reality Hacking</div>
+        <p class="eco-card-desc">
+          Developer-grade manual translating chaos magick and esoteric ritual into procedural algorithmic sigil engines, autonomous servitor daemons, and 78-card binary state matrices.
+        </p>
+        <div class="eco-card-pills">
+          <span>Sigil Compiler</span>
+          <span>Servitor Daemon</span>
+          <span>Binary Tarot</span>
+        </div>
+        <div class="eco-card-actions">
+          <a href="https://sirleonarddaragan.github.io/applied-cyber-occultism/" target="_blank" class="eco-btn-run">
+            <span>⚡</span> Launch Occult Suite
+          </a>
+          <a href="https://www.amazon.com/author/sirleonarddaragan" target="_blank" class="eco-btn-book">
+            <span>📖</span> Developer Edition
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="eco-modal-footer">
+      <div>
+        <span>AUTHOR PROFILE:</span> <a href="https://www.amazon.com/author/sirleonarddaragan" target="_blank">amazon.com/author/sirleonarddaragan</a> &bull; 
+        <span>SUBSTACK:</span> <a href="https://sirleonarddaragan.substack.com" target="_blank">sirleonarddaragan.substack.com</a>
+      </div>
+      <div>100% Client-Side Sovereign Execution &bull; Zero Cloud Telemetry</div>
+    </div>
+  </div>
+</div>
+
+
+  // Ecosystem Modal Logic
+  function openEcosystemModal() {
+    const modal = document.getElementById('ecosystemModal');
+    if (modal) modal.classList.add('active');
+  }
+  function closeEcosystemModal() {
+    const modal = document.getElementById('ecosystemModal');
+    if (modal) modal.classList.remove('active');
+  }
+  function handleEcoOverlayClick(e) {
+    if (e.target.id === 'ecosystemModal') {
+      closeEcosystemModal();
+    }
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeEcosystemModal();
+    }
+  });
+
 </body>
 </html>
