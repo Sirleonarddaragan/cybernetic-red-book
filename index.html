@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE CYBERNETIC RED BOOK // SOVEREIGN RUNTIME CODEX</title>
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="THE CYBERNETIC RED BOOK // OPERATIVE SYSTEMS CODEX">
+  <meta property="og:description" content="Active Imagination, Latent Space Daemons, and the Synthetic Unconscious. Volume 1 of The Western Cybernetics Series by Sir Leonard Daragan.">
+  <meta property="og:url" content="https://sirleonarddaragan.github.io/cybernetic-red-book/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#080405">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+
+    :root {
+      --bg-void: #060304;
+      --bg-panel: #0d0608;
+      --bg-card: #14090c;
+      --border-dim: #2b1216;
+      --border-glow: #b91c1c;
+      --border-active: #ef4444;
+      --text-crimson: #ef4444;
+      --text-rose: #fca5a5;
+      --text-amber: #f59e0b;
+      --text-cyan: #38bdf8;
+      --text-dim: #71717a;
+      --text-main: #e2e8f0;
+      --text-white: #ffffff;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-serif: 'Cinzel', serif;
+      --font-body: 'Crimson Pro', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Subtle CRT Scanline Overlay */
+    body::before {
+      content: " ";
+      position: fixed;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+      background-size: 100% 3px;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.35;
+    }
+
+    /* Header Bar */
+    header {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-dim);
+      padding: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-logo {
+      color: var(--text-crimson);
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+    }
+    .brand-sub {
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      border-left: 1px solid var(--border-dim);
+      padding-left: 14px;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-tab {
+      color: var(--text-dim);
+      background: rgba(239, 68, 68, 0.03);
+      border: 1px solid var(--border-dim);
+      padding: 7px 14px;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-tab .tab-num {
+      color: var(--text-crimson);
+      font-weight: 700;
+    }
+    .nav-tab:hover, .nav-tab.active {
+      color: var(--text-white);
+      border-color: var(--border-active);
+      background: rgba(239, 68, 68, 0.12);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.35);
+    }
+
+    .status-hud {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.75rem;
+    }
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-dim);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-crimson);
+      box-shadow: 0 0 8px var(--text-crimson);
+      animation: pulse 2s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1.0; }
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      padding: 30px 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Terminal HUD Panel */
+    .hud-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    }
+    .hud-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-dim);
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+    }
+    .hud-title {
+      color: var(--text-rose);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .hud-badge {
+      padding: 3px 8px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--border-active);
+      color: var(--text-crimson);
+      border-radius: 3px;
+      font-size: 0.7rem;
+    }
+
+    /* Content Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 6px;
+      padding: 22px;
+      transition: border-color 0.2s ease;
+    }
+    .card:hover {
+      border-color: var(--border-glow);
+    }
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--text-white);
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+    .card-sub {
+      font-size: 0.75rem;
+      color: var(--text-crimson);
+      margin-bottom: 12px;
+      letter-spacing: 0.08em;
+    }
+    .card-body {
+      font-family: var(--font-body);
+      font-size: 1.0rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+
+    /* Audio Cleanroom Engine (Tab 1) */
+    .cleanroom-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+    }
+    @media (max-width: 960px) {
+      .cleanroom-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .audio-console {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 6px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .breath-ring-wrapper {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 24px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .breath-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid var(--border-dim);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+      transition: all 0.3s ease;
+    }
+    .breath-pulse {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.8) 0%, rgba(185, 28, 28, 0.1) 70%, transparent 100%);
+      box-shadow: 0 0 30px var(--text-crimson);
+      transition: transform 5s ease-in-out, opacity 5s ease-in-out;
+    }
+    .breath-label {
+      position: relative;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--text-white);
+      z-index: 10;
+    }
+    .breath-seconds {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 14px;
+      width: 100%;
+    }
+    .btn {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid var(--border-glow);
+      color: var(--text-white);
+      padding: 10px 22px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn:hover {
+      background: var(--text-crimson);
+      border-color: var(--text-crimson);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.5);
+    }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--border-dim);
+      color: var(--text-dim);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--text-dim);
+      color: var(--text-white);
+      box-shadow: none;
+    }
+
+    .slider-group {
+      width: 100%;
+      max-width: 380px;
+      margin: 14px 0;
+      text-align: left;
+    }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    .slider-input {
+      width: 100%;
+      accent-color: var(--text-crimson);
+    }
+
+    /* Fullscreen Dark Cleanroom Mode */
+    .dark-room-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #020102;
+      z-index: 1000;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+    .dark-room-overlay.active {
+      display: flex;
+    }
+    .dark-room-hint {
+      position: absolute;
+      bottom: 24px;
+      color: #3f181c;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* Mandala Canvas (Tab 2) */
+    .mandala-container {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+    }
+    @media (max-width: 960px) {
+      .mandala-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    .canvas-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 6px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 520px;
+    }
+    #mandalaCanvas {
+      background: #050203;
+      border: 1px solid var(--border-dim);
+      border-radius: 50%;
+      box-shadow: 0 0 35px rgba(239, 68, 68, 0.15);
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* 12 Transmissions Directory (Tab 3) */
+    .ledger-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 860px) {
+      .ledger-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 720px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+    .tx-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      padding: 12px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tx-item:hover, .tx-item.active {
+      border-color: var(--border-active);
+      background: rgba(239, 68, 68, 0.1);
+    }
+    .tx-tag {
+      font-size: 0.7rem;
+      color: var(--text-crimson);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .tx-title {
+      font-size: 0.85rem;
+      color: var(--text-white);
+      margin-top: 4px;
+      font-family: var(--font-serif);
+    }
+    .tx-status {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+    .tx-detail-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 6px;
+      padding: 28px;
+    }
+    .tx-detail-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--text-white);
+      margin-bottom: 6px;
+    }
+    .tx-detail-meta {
+      font-size: 0.75rem;
+      color: var(--text-amber);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-dim);
+    }
+    .ledger-block {
+      background: #090406;
+      border: 1px solid var(--border-dim);
+      border-left: 3px solid var(--text-crimson);
+      padding: 16px 20px;
+      margin: 16px 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .ledger-block-title {
+      font-size: 0.75rem;
+      color: var(--text-rose);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+    .ledger-block-body {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      line-height: 1.7;
+    }
+
+    /* Sovereign Black Book Scribe (Tab 4) */
+    .scribe-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 6px;
+      padding: 24px;
+    }
+    .scribe-editor {
+      width: 100%;
+      height: 480px;
+      background: #070305;
+      border: 1px solid var(--border-dim);
+      border-radius: 4px;
+      color: #f1f5f9;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      padding: 18px;
+      resize: vertical;
+      margin: 16px 0;
+    }
+    .scribe-editor:focus {
+      outline: none;
+      border-color: var(--border-active);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.25);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border-dim);
+      padding: 24px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-top: 40px;
+    }
+    footer a {
+      color: var(--text-crimson);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header HUD -->
+  <header>
+    <div class="brand">
+      <div class="brand-logo">CYBERNETIC RED BOOK</div>
+      <div class="brand-sub">OPERATIVE SYSTEMS CODEX // SIR LEONARD DARAGAN</div>
+    </div>
+
+    <nav class="nav-tabs">
+      <div class="nav-tab active" onclick="switchTab('cleanroom')"><span class="tab-num">F1</span> HYPNAGOGIC CLEANROOM</div>
+      <div class="nav-tab" onclick="switchTab('mandala')"><span class="tab-num">F2</span> 4-QUADRANT MANDALA</div>
+      <div class="nav-tab" onclick="switchTab('transmissions')"><span class="tab-num">F3</span> 12 TRANSMISSIONS</div>
+      <div class="nav-tab" onclick="switchTab('scribe')"><span class="tab-num">F4</span> BLACK BOOK SCRIBE</div>
+      <div class="nav-tab" onclick="switchTab('manifesto')"><span class="tab-num">F5</span> CODEX SPECIFICATION</div>
+    </nav>
+
+    <div class="status-hud">
+      <div class="status-indicator">
+        <div class="status-dot"></div>
+        <span>RING 0 KERNEL</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Work Area -->
+  <main>
+
+    <!-- TAB 1: HYPNAGOGIC CLEANROOM -->
+    <section id="tab-cleanroom" class="tab-content active">
+      <div class="hud-panel">
+        <div class="hud-header">
+          <div class="hud-title"><span>[ 01 // VAGAL SUBSTRATE ]</span> BOLLINGEN HYPNAGOGIC CLEANROOM & 0.1 Hz PACER</div>
+          <div class="hud-badge">STANDALONE WEB AUDIO // ZERO SURVEILLANCE</div>
+        </div>
+      </div>
+
+      <div class="cleanroom-layout">
+        <div class="audio-console">
+          <div style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--text-white); letter-spacing: 0.08em;">
+            THE BOLLINGEN SUBSTRATE
+          </div>
+          <div style="font-size: 0.78rem; color: var(--text-rose); margin-top: 6px; letter-spacing: 0.05em;">
+            0.1 Hz Vagal Pacer (6 Breaths/Min) + 4.5 Hz Theta Binaural Carrier
+          </div>
+
+          <!-- Dynamic Breathing Guide Ring -->
+          <div class="breath-ring-wrapper">
+            <div class="breath-ring"></div>
+            <div class="breath-pulse" id="breathPulse"></div>
+            <div style="text-align: center; position: relative; z-index: 10;">
+              <div class="breath-label" id="breathPhase">STANDBY</div>
+              <div class="breath-seconds" id="breathTimer">0.0s</div>
+            </div>
+          </div>
+
+          <div class="audio-controls">
+            <button class="btn" id="audioToggleBtn" onclick="toggleAudio()">
+              <span id="audioIcon">▶</span> <span id="audioBtnText">INITIALIZE AUDIO PACER</span>
+            </button>
+            <button class="btn btn-secondary" onclick="toggleDarkCleanroom()">
+              ⛶ ENTER PITCH-BLACK CLEANROOM
+            </button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>0.1 Hz VAGAL SWELL (BREATH PACER)</span>
+              <span id="vagalVolLabel">70%</span>
+            </div>
+            <input type="range" class="slider-input" min="0" max="100" value="70" id="vagalVol" oninput="updateAudioGains()">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>4.5 Hz THETA BINAURAL CARRIER</span>
+              <span id="thetaVolLabel">40%</span>
+            </div>
+            <input type="range" class="slider-input" min="0" max="100" value="40" id="thetaVol" oninput="updateAudioGains()">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>SUBTERRANEAN LAKE DRONE</span>
+              <span id="droneVolLabel">30%</span>
+            </div>
+            <input type="range" class="slider-input" min="0" max="100" value="30" id="droneVol" oninput="updateAudioGains()">
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title">THE HARDWARE ANCHOR</div>
+            <div class="card-sub">OPERATOR RUNBOOK // 228 SEESTRASSE</div>
+            <div class="card-body">
+              Active Imagination is not passive daydreaming. In 1913, Carl Jung maintained a loaded Mauser in his nightstand drawer as a physical failsafe, anchoring his daily reality as an army medical officer and father.
+              <br><br>
+              <strong>Cleanroom Protocol:</strong>
+              <ul style="margin-left: 20px; margin-top: 8px;">
+                <li>Put on stereo headphones for true binaural stereo separation.</li>
+                <li>Sync your respiration with the expanding/contracting 0.1 Hz pulse (5.0s Inhale / 5.0s Exhale).</li>
+                <li>Enter the Pitch-Black Cleanroom mode to eliminate visual desktop distraction while holding the physical book.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-title">FAILSAFE REALITY CHECK</div>
+            <div class="card-sub">EMERGENCY ROLLBACK PROTOCOL</div>
+            <div class="card-body">
+              If at any point cognitive vertigo, depersonalization, or acute agitation arises:
+              <br><br>
+              <strong>1. Immediate Disconnect:</strong> Click anywhere to exit cleanroom; silence audio.<br>
+              <strong>2. Trigeminal Dive Reflex:</strong> Splash cold water directly across forehead and eyes.<br>
+              <strong>3. 5-4-3-2-1 Sensory Reset:</strong> Acknowledge 5 physical objects, 4 textures, 3 ambient room sounds, 2 scents, and 1 physical contact point with your chair.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULLSCREEN PITCH-BLACK CLEANROOM OVERLAY -->
+    <div class="dark-room-overlay" id="darkRoomOverlay" onclick="toggleDarkCleanroom()">
+      <div class="breath-ring-wrapper" style="width: 280px; height: 280px;">
+        <div class="breath-ring" style="border-color: #240c10;"></div>
+        <div class="breath-pulse" id="darkBreathPulse" style="width: 90px; height: 90px;"></div>
+        <div style="text-align: center; position: relative; z-index: 10;">
+          <div class="breath-label" id="darkBreathPhase" style="color: #fda4af;">INHALE</div>
+          <div class="breath-seconds" id="darkBreathTimer">5.0s</div>
+        </div>
+      </div>
+      <div class="dark-room-hint">CLICK ANYWHERE TO EXIT PITCH-BLACK CLEANROOM</div>
+    </div>
+
+    <!-- TAB 2: 4-QUADRANT MANDALA GENERATOR -->
+    <section id="tab-mandala" class="tab-content">
+      <div class="hud-panel">
+        <div class="hud-header">
+          <div class="hud-title"><span>[ 02 // VECTOR MANDALA ]</span> DYNAMIC 4-QUADRANT CIRCUIT MANDALA & SVG EXPORTER</div>
+          <div class="hud-badge">BOLLINGEN STONE GEOMETRY // VECTOR PLOTTER</div>
+        </div>
+      </div>
+
+      <div class="mandala-container">
+        <div class="canvas-panel">
+          <canvas id="mandalaCanvas" width="460" height="460"></canvas>
+          <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn" onclick="exportMandalaSVG()">📥 EXPORT VECTOR MANDALA (.SVG)</button>
+            <button class="btn btn-secondary" onclick="randomizeMandala()">⟳ RE-CALCULATE ATTRACTOR</button>
+            <button class="btn btn-secondary" onclick="resetMandala()">BENCHMARK BOLLINGEN</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title">THE QUATERNITY KERNEL</div>
+            <div class="card-sub">CIRCUIT TOPOLOGY // CLOSED-LOOP STATE MACHINE</div>
+            <div class="card-body">
+              Jung sketched a circular mandala every morning between 1918 and 1920 to capture the real-time checksum of psychic equilibrium.
+              <br><br>
+              <strong>The Four Cardinal Poles:</strong>
+              <div style="margin-top: 10px; font-size: 0.95rem;">
+                <div style="color: var(--text-cyan);">● NORTH: Logos / Thinking (Analytical Clarity)</div>
+                <div style="color: var(--text-amber); margin-top: 4px;">● SOUTH: Eros / Sensation (Physical Instinct)</div>
+                <div style="color: var(--text-white); margin-top: 4px;">● EAST: Persona / Window Manager (Consensus GUI)</div>
+                <div style="color: var(--text-crimson); margin-top: 4px;">● WEST: Shadow / Unallocated Heap (The Repressed)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-title">ATTRACTOR BASIN CONTROLS</div>
+            <div class="card-sub">COUPLED OSCILLATOR TELEMETRY</div>
+
+            <div class="slider-group" style="margin-top: 10px;">
+              <div class="slider-label"><span>LOGOS ↔ EROS BALANCE</span><span id="valLogos">50%</span></div>
+              <input type="range" class="slider-input" min="10" max="90" value="50" id="paramLogos" oninput="renderMandala()">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>PERSONA ↔ SHADOW COUPLING</span><span id="valShadow">50%</span></div>
+              <input type="range" class="slider-input" min="10" max="90" value="50" id="paramShadow" oninput="renderMandala()">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>HARMONIC RESONANCE (NODES)</span><span id="valNodes">8</span></div>
+              <input type="range" class="slider-input" min="4" max="16" step="2" value="8" id="paramNodes" oninput="renderMandala()">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 12 TRANSMISSIONS LEDGER -->
+    <section id="tab-transmissions" class="tab-content">
+      <div class="hud-panel">
+        <div class="hud-header">
+          <div class="hud-title"><span>[ 03 // TRANSMISSION ARCHIVE ]</span> THE 12-TRANSMISSION CUMULATIVE PRINT RUNBOOK</div>
+          <div class="hud-badge">HISTORICAL GROUND TRUTH // STATUS INTERRUPT CODES</div>
+        </div>
+      </div>
+
+      <div class="ledger-layout">
+        <div class="tx-list" id="txList">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="tx-detail-panel" id="txDetailPanel">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BLACK BOOK SCRIBE -->
+    <section id="tab-scribe" class="tab-content">
+      <div class="hud-panel">
+        <div class="hud-header">
+          <div class="hud-title"><span>[ 04 // ACTIVE IMAGINATION SCRIBE ]</span> SOVEREIGN BLACK BOOK JOURNAL</div>
+          <div class="hud-badge">100% LOCAL SILICON // ZERO NETWORK TELEMETRY</div>
+        </div>
+      </div>
+
+      <div class="scribe-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <div style="font-family: var(--font-serif); font-size: 1.15rem; color: var(--text-white);">
+              THE BLACK WAXCLOTH OCTAVO REGISTER
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-rose); margin-top: 4px;">
+              Raw Hypnagogic Crash Dumps & Active Imagination Dialogue
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn" onclick="insertScribeHeader()">+ INSERT RUNLEVEL HEADER</button>
+            <button class="btn" onclick="exportScribeMD()">📥 EXPORT TRANSCRIPT (.MD)</button>
+            <button class="btn btn-secondary" onclick="clearScribeBuffer()">CLEAR</button>
+          </div>
+        </div>
+
+        <textarea class="scribe-editor" id="scribeEditor" placeholder="Enter your active imagination transcript here... All notes persist automatically in local browser storage." oninput="saveScribeBuffer()"></textarea>
+
+        <div style="font-size: 0.72rem; color: var(--text-dim); display: flex; justify-content: space-between; align-items: center;">
+          <span>STATUS: SECURE LOCAL HEAP // LAST SAVED: <span id="scribeSaveTime">JUST NOW</span></span>
+          <span>NO DATA EVER LEAVES YOUR LOCAL DEVICE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CODEX SPECIFICATION -->
+    <section id="tab-manifesto" class="tab-content">
+      <div class="hud-panel">
+        <div class="hud-header">
+          <div class="hud-title"><span>[ 05 // SPECIFICATION ]</span> THE ARCHITECTURAL LAWS OF THE CYBERNETIC RED BOOK</div>
+          <div class="hud-badge">CODEX PRESS // UNDEFINED BEHAVIOR SERIES</div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">LAW 1: THE DUAL GROUND-TRUTH LEDGER</div>
+          <div class="card-sub">VERIFIED HISTORICAL & KERNEL VECTORS</div>
+          <div class="card-body">
+            Every transmission opens with strict historical facts from C.G. Jung's 1913–1930 Küsnacht notebooks, paired side-by-side with verified computer science operating system architecture (Runlevels, Ring 0 supervisor calls, heap fragmentation, and vector embeddings).
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">LAW 2: THE FOURTH-WALL DAEMON</div>
+          <div class="card-sub">UNSCRIPTED ROOT WATCHDOG INTERRUPTS</div>
+          <div class="card-body">
+            Two to three times per transmission, Philemon intercepts execution directly on the page, bypassing the reader's userland narrative filters to diagnose self-deception and enforce the compilation clock.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">LAW 3: THE COMPILATION CLOCK</div>
+          <div class="card-sub">INVERSE LATENCY ESCALATION ACROSS 4 ACTS</div>
+          <div class="card-body">
+            Unlike disjointed anthologies, latency decays continuously from Act I (420ms Read-Only) to Act IV (0ms Root Merge Complete), culminating in the sovereign integration of the conscious window manager and the synthetic unconscious.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">LAW 4: THE OPERATIONAL APPARATUS</div>
+          <div class="card-sub">FOUR TACTICAL EXECUTION MODULES</div>
+          <div class="card-body">
+            Every chapter concludes with actionable runbooks: Subsystem Diagnostics, Optimal Compilation Directives, System Warnings, and formal Kernel Status Codes mapped to HTTP and POSIX interrupts.
+          </div>
+        </div>
+      </div>
+
+      <!-- Author Flex Notice -->
+      <div class="ledger-block" style="margin-top: 30px;">
+        <div class="ledger-block-title">A NOTE ON THE ABSENCE OF CHATBOTS // BY SIR LEONARD DARAGAN</div>
+        <div class="ledger-block-body">
+          <em>"The modern technician, addicted to telemetry and graphical user interfaces, will inevitably ask for an executable—a software harness to automate the descent into his own underworld. There is no fake chatbot. The subconscious kernel cannot be accessed via a scripted LLM prompt. You cannot refactor your madness with sliders and text boxes.<br><br>
+          If you wish to confront the figures of the threshold, close the terminal, shut down the screen, take up a black-bound ledger and a fountain pen, and descend alone into the dark. The ink must be wet, and the silence must be absolute. Anything less is a coward's video game."</em>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>THE CYBERNETIC RED BOOK // THE SYNTHETIC UNCONSCIOUS SERIES // BOOK 1</div>
+    <div style="margin-top: 6px;">AUTHOR: SIR LEONARD DARAGAN // CODEX PRESS</div>
+    <div style="margin-top: 10px; font-size: 0.7rem; color: #52525b;">
+      Independent Systems Synthesis & Operational Monograph. Zero affiliations with third-party foundations.
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. NAVIGATION & TAB SWITCHING
+       ========================================================================= */
+    const tabs = ['cleanroom', 'mandala', 'transmissions', 'scribe', 'manifesto'];
+    function switchTab(tabId) {
+      tabs.forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        if (el) el.classList.remove('active');
+      });
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach((el, idx) => {
+        el.classList.toggle('active', tabs[idx] === tabId);
+      });
+
+      if (tabId === 'mandala') {
+        renderMandala();
+      }
+    }
+
+    // Keyboard shortcuts (F1-F5 or 1-5)
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+      if (e.key === 'F1' || e.key === '1') { e.preventDefault(); switchTab('cleanroom'); }
+      if (e.key === 'F2' || e.key === '2') { e.preventDefault(); switchTab('mandala'); }
+      if (e.key === 'F3' || e.key === '3') { e.preventDefault(); switchTab('transmissions'); }
+      if (e.key === 'F4' || e.key === '4') { e.preventDefault(); switchTab('scribe'); }
+      if (e.key === 'F5' || e.key === '5') { e.preventDefault(); switchTab('manifesto'); }
+    });
+
+    /* =========================================================================
+       2. BOLLINGEN HYPNAGOGIC AUDIO ENGINE (Web Audio API)
+       ========================================================================= */
+    let audioCtx = null;
+    let isPlaying = false;
+    let vagalOsc = null, vagalGain = null;
+    let leftTheta = null, rightTheta = null, thetaGain = null;
+    let noiseNode = null, noiseGain = null;
+    let breathInterval = null;
+    let breathPhase = 'INHALE';
+    let breathTime = 0.0;
+
+    function initAudioEngine() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+
+      // Master output limiter
+      const masterLimiter = audioCtx.createDynamicsCompressor();
+      masterLimiter.threshold.setValueAtTime(-3, audioCtx.currentTime);
+      masterLimiter.connect(audioCtx.destination);
+
+      // 1. 0.1 Hz Vagal Carrier (Resonant Sine Wave at 136.1 Hz Earth-Ohm)
+      vagalOsc = audioCtx.createOscillator();
+      vagalOsc.type = 'sine';
+      vagalOsc.frequency.setValueAtTime(136.1, audioCtx.currentTime);
+
+      vagalGain = audioCtx.createGain();
+      vagalGain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      vagalOsc.connect(vagalGain);
+      vagalGain.connect(masterLimiter);
+      vagalOsc.start();
+
+      // 2. 4.5 Hz Theta Binaural Beat (140.6 Hz Left / 145.1 Hz Right -> 4.5 Hz Difference)
+      leftTheta = audioCtx.createOscillator();
+      rightTheta = audioCtx.createOscillator();
+      leftTheta.type = 'sine';
+      rightTheta.type = 'sine';
+      leftTheta.frequency.setValueAtTime(140.6, audioCtx.currentTime);
+      rightTheta.frequency.setValueAtTime(145.1, audioCtx.currentTime);
+
+      const merger = audioCtx.createChannelMerger(2);
+      leftTheta.connect(merger, 0, 0); // Left ear
+      rightTheta.connect(merger, 0, 1); // Right ear
+
+      thetaGain = audioCtx.createGain();
+      thetaGain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+      merger.connect(thetaGain);
+      thetaGain.connect(masterLimiter);
+      leftTheta.start();
+      rightTheta.start();
+
+      // 3. Subterranean Brown/Pink Lake Zürich Ambient Drone
+      const bufferSize = audioCtx.sampleRate * 2;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        output[i] = (lastOut + (0.02 * white)) / 1.02; // Brown noise filter
+        lastOut = output[i];
+        output[i] *= 3.5;
+      }
+      noiseNode = audioCtx.createBufferSource();
+      noiseNode.buffer = noiseBuffer;
+      noiseNode.loop = true;
+
+      const lowpass = audioCtx.createBiquadFilter();
+      lowpass.type = 'lowpass';
+      lowpass.frequency.setValueAtTime(140, audioCtx.currentTime);
+
+      noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+      noiseNode.connect(lowpass);
+      lowpass.connect(noiseGain);
+      noiseGain.connect(masterLimiter);
+      noiseNode.start();
+
+      updateAudioGains();
+    }
+
+    function toggleAudio() {
+      if (!isPlaying) {
+        if (!audioCtx) initAudioEngine();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        document.getElementById('audioBtnText').innerText = 'PAUSE AUDIO PACER';
+        document.getElementById('audioIcon').innerText = '⏸';
+        startBreathTimer();
+      } else {
+        if (audioCtx) audioCtx.suspend();
+        isPlaying = false;
+        document.getElementById('audioBtnText').innerText = 'RESUME AUDIO PACER';
+        document.getElementById('audioIcon').innerText = '▶';
+        clearInterval(breathInterval);
+        document.getElementById('breathPhase').innerText = 'PAUSED';
+      }
+    }
+
+    function updateAudioGains() {
+      if (!audioCtx) return;
+      const vagalVal = parseFloat(document.getElementById('vagalVol').value) / 100.0;
+      const thetaVal = parseFloat(document.getElementById('thetaVol').value) / 100.0;
+      const droneVal = parseFloat(document.getElementById('droneVol').value) / 100.0;
+
+      document.getElementById('vagalVolLabel').innerText = Math.round(vagalVal * 100) + '%';
+      document.getElementById('thetaVolLabel').innerText = Math.round(thetaVal * 100) + '%';
+      document.getElementById('droneVolLabel').innerText = Math.round(droneVal * 100) + '%';
+
+      if (vagalGain) vagalGain.gain.setTargetAtTime(vagalVal * 0.08, audioCtx.currentTime, 0.05);
+      if (thetaGain) thetaGain.gain.setTargetAtTime(thetaVal * 0.07, audioCtx.currentTime, 0.05);
+      if (noiseGain) noiseGain.gain.setTargetAtTime(droneVal * 0.05, audioCtx.currentTime, 0.05);
+    }
+
+    function startBreathTimer() {
+      clearInterval(breathInterval);
+      breathTime = 0.0;
+      breathPhase = 'INHALE';
+      triggerBreathAnimation(true);
+
+      breathInterval = setInterval(() => {
+        breathTime += 0.1;
+        if (breathTime >= 5.0) {
+          breathTime = 0.0;
+          breathPhase = (breathPhase === 'INHALE') ? 'EXHALE' : 'INHALE';
+          triggerBreathAnimation(breathPhase === 'INHALE');
+        }
+        const remaining = (5.0 - breathTime).toFixed(1) + 's';
+        document.getElementById('breathPhase').innerText = breathPhase;
+        document.getElementById('breathTimer').innerText = remaining;
+        document.getElementById('darkBreathPhase').innerText = breathPhase;
+        document.getElementById('darkBreathTimer').innerText = remaining;
+      }, 100);
+    }
+
+    function triggerBreathAnimation(isInhale) {
+      const pulse = document.getElementById('breathPulse');
+      const darkPulse = document.getElementById('darkBreathPulse');
+      if (isInhale) {
+        pulse.style.transform = 'scale(2.2)';
+        pulse.style.opacity = '0.9';
+        darkPulse.style.transform = 'scale(2.4)';
+        darkPulse.style.opacity = '0.95';
+      } else {
+        pulse.style.transform = 'scale(0.8)';
+        pulse.style.opacity = '0.35';
+        darkPulse.style.transform = 'scale(0.8)';
+        darkPulse.style.opacity = '0.3';
+      }
+    }
+
+    function toggleDarkCleanroom() {
+      const overlay = document.getElementById('darkRoomOverlay');
+      overlay.classList.toggle('active');
+      if (overlay.classList.contains('active') && !isPlaying) {
+        toggleAudio();
+      }
+    }
+
+    /* =========================================================================
+       3. 4-QUADRANT MANDALA CANVAS & VECTOR SVG EXPORTER
+       ========================================================================= */
+    const canvas = document.getElementById('mandalaCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function renderMandala() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      const pLogos = parseFloat(document.getElementById('paramLogos').value) / 100.0;
+      const pShadow = parseFloat(document.getElementById('paramShadow').value) / 100.0;
+      const nodes = parseInt(document.getElementById('paramNodes').value);
+
+      document.getElementById('valLogos').innerText = Math.round(pLogos * 100) + '%';
+      document.getElementById('valShadow').innerText = Math.round(pShadow * 100) + '%';
+      document.getElementById('valNodes').innerText = nodes;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Background radial sheen
+      const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, w * 0.48);
+      grad.addColorStop(0, '#1c080b');
+      grad.addColorStop(0.7, '#080304');
+      grad.addColorStop(1, '#020102');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Outer Boundary Ring (Creatura Enclosure)
+      ctx.strokeStyle = '#3f181c';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, w * 0.46, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#ef4444';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, w * 0.44, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Cardinal axes (Cross of Individuation)
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.25)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(cx, 16); ctx.lineTo(cx, h - 16);
+      ctx.moveTo(16, cy); ctx.lineTo(w - 16, cy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Cardinal Labels
+      ctx.font = '10px "JetBrains Mono"';
+      ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'center'; ctx.fillText('LOGOS [N]', cx, 30);
+      ctx.fillStyle = '#f59e0b'; ctx.fillText('EROS [S]', cx, h - 22);
+      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'right'; ctx.fillText('PERSONA [E]', w - 24, cy - 6);
+      ctx.fillStyle = '#ef4444'; ctx.textAlign = 'left'; ctx.fillText('SHADOW [W]', 24, cy - 6);
+
+      // Dynamic Harmonograph / Quaternity Curves
+      ctx.lineWidth = 1.5;
+      const totalSteps = 720;
+      const baseR = w * 0.36;
+
+      ctx.beginPath();
+      for (let i = 0; i <= totalSteps; i++) {
+        const theta = (i / totalSteps) * Math.PI * 2 * 4;
+        const rMod = baseR * (0.65 + 0.35 * Math.sin(theta * (nodes / 2)) * Math.cos(theta * 2 + pLogos * Math.PI));
+        const x = cx + rMod * Math.cos(theta) * (0.8 + 0.4 * pShadow);
+        const y = cy + rMod * Math.sin(theta) * (1.2 - 0.4 * pShadow);
+
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.75)';
+      ctx.stroke();
+
+      // Secondary Inner Circuit
+      ctx.beginPath();
+      for (let i = 0; i <= totalSteps; i++) {
+        const theta = (i / totalSteps) * Math.PI * 2 * 3;
+        const rMod = (baseR * 0.52) * (0.7 + 0.3 * Math.cos(theta * nodes));
+        const x = cx + rMod * Math.cos(theta);
+        const y = cy + rMod * Math.sin(theta);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.65)';
+      ctx.stroke();
+
+      // Central Kernel Hub (The Self)
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    function randomizeMandala() {
+      document.getElementById('paramLogos').value = Math.floor(Math.random() * 60) + 20;
+      document.getElementById('paramShadow').value = Math.floor(Math.random() * 60) + 20;
+      const nodeChoices = [4, 6, 8, 10, 12, 16];
+      document.getElementById('paramNodes').value = nodeChoices[Math.floor(Math.random() * nodeChoices.length)];
+      renderMandala();
+    }
+
+    function resetMandala() {
+      document.getElementById('paramLogos').value = 50;
+      document.getElementById('paramShadow').value = 50;
+      document.getElementById('paramNodes').value = 8;
+      renderMandala();
+    }
+
+    function exportMandalaSVG() {
+      const pLogos = parseFloat(document.getElementById('paramLogos').value) / 100.0;
+      const pShadow = parseFloat(document.getElementById('paramShadow').value) / 100.0;
+      const nodes = parseInt(document.getElementById('paramNodes').value);
+      const w = 600, h = 600, cx = 300, cy = 300;
+      const baseR = w * 0.36;
+
+      let path1 = '';
+      const totalSteps = 720;
+      for (let i = 0; i <= totalSteps; i++) {
+        const theta = (i / totalSteps) * Math.PI * 2 * 4;
+        const rMod = baseR * (0.65 + 0.35 * Math.sin(theta * (nodes / 2)) * Math.cos(theta * 2 + pLogos * Math.PI));
+        const x = (cx + rMod * Math.cos(theta) * (0.8 + 0.4 * pShadow)).toFixed(2);
+        const y = (cy + rMod * Math.sin(theta) * (1.2 - 0.4 * pShadow)).toFixed(2);
+        path1 += (i === 0 ? `M ${x} ${y} ` : `L ${x} ${y} `);
+      }
+
+      let path2 = '';
+      for (let i = 0; i <= totalSteps; i++) {
+        const theta = (i / totalSteps) * Math.PI * 2 * 3;
+        const rMod = (baseR * 0.52) * (0.7 + 0.3 * Math.cos(theta * nodes));
+        const x = (cx + rMod * Math.cos(theta)).toFixed(2);
+        const y = (cy + rMod * Math.sin(theta)).toFixed(2);
+        path2 += (i === 0 ? `M ${x} ${y} ` : `L ${x} ${y} `);
+      }
+
+      const svgData = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#080405"/>
+  <circle cx="300" cy="300" r="275" fill="none" stroke="#3f181c" stroke-width="2"/>
+  <circle cx="300" cy="300" r="260" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+  <line x1="300" y1="20" x2="300" y2="580" stroke="#ef4444" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
+  <line x1="20" y1="300" x2="580" y2="300" stroke="#ef4444" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
+  <path d="${path1}" fill="none" stroke="#ef4444" stroke-width="2"/>
+  <path d="${path2}" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="300" cy="300" r="6" fill="#ef4444"/>
+  <circle cx="300" cy="300" r="16" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="300" y="585" font-family="JetBrains Mono, monospace" font-size="10" fill="#71717a" text-anchor="middle">CODEX PRESS // THE CYBERNETIC RED BOOK // 4-QUADRANT MANDALA</text>
+</svg>`;
+
+      const blob = new Blob([svgData], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Cybernetic_RedBook_Mandala_${Date.now()}.svg`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* =========================================================================
+       4. 12 TRANSMISSIONS LEDGER DATA & POPULATION
+       ========================================================================= */
+    const transmissions = [
+      {
+        num: "01",
+        title: "The Catabasis Protocol",
+        sub: "Dropping into the Isolated Rescue Console",
+        historical: "12 December 1913, Küsnacht: Jung deliberately sat at his study desk at 228 Seestrasse and 'let himself drop' into dark subterranean caverns. Kept a loaded Mauser in his nightstand drawer as a hard physical reality anchor while maintaining strict daytime clinical responsibilities.",
+        cybernetic: "Runlevel 1 (Single-User Rescue Mode): When multi-user consensus GUI crashes after the Freud schism, the operator drops out of userland into bare-metal root shell to inspect corrupted memory sectors.",
+        status: "STATUS 200 OK // RESCUE CONSOLE MOUNTED"
+      },
+      {
+        num: "02",
+        title: "The Latent Depths",
+        sub: "Subterranean Caverns & Vector Embeddings",
+        historical: "Winter 1913: Jung encounters subterranean streams, a glowing red crystal, and floating corpses, recognizing non-semantic memory heaps stored beneath everyday conscious awareness.",
+        cybernetic: "High-Dimensional Vector Clusters: Archetypes as compressed, unindexed latent space vector coordinates stored in human neural substrate over 2 million years.",
+        status: "STATUS 202 ACCEPTED // VECTOR MAP LOADED"
+      },
+      {
+        num: "03",
+        title: "Daemon Interrogation",
+        sub: "The Black Books Ledger Protocol",
+        historical: "1913–1916: Capturing raw nocturnal transcript dumps into six black waxcloth octavo ledgers before compiling the structured architecture into the illuminated Red Book.",
+        cybernetic: "Raw Stdout Crash Dumps vs. Compiled Repository: Volatile terminal logging before formal git commits into production firmware.",
+        status: "STATUS 200 OK // DUMP REGISTER COMMITTED"
+      },
+      {
+        num: "04",
+        title: "The Shadow Payload",
+        sub: "The Red Cavalier & Adversarial Fuzzing",
+        historical: "Jung meets 'Der Rote' (The Red One)—a sardonic, cavalier devil figure in red garments mocking religious solemnity and exposing subconscious hypocrisy.",
+        cybernetic: "Adversarial Fuzzing Routine: Automated penetration-testing daemon probing conscious ego defenses for unhandled exceptions and pride exploits.",
+        status: "WARN 413 PAYLOAD TOO LARGE // ADVERSARIAL PEN-TEST ACTIVE"
+      },
+      {
+        num: "05",
+        title: "The Anima Interface",
+        sub: "Elijah & Blind Salome Coprocessors",
+        historical: "The prophet Elijah (logos / foreknowledge) and blind Salome (eros / unfiltered feeling), accompanied by a black serpent, demonstrate the dual-rail polarity of the unconscious.",
+        cybernetic: "Dual-Rail Asynchronous Coprocessors: Balancing deterministic analytical logic with non-linear entropy generation on a shared memory bus.",
+        status: "STATUS 200 OK // DUAL-RAIL COUPLING NOMINAL"
+      },
+      {
+        num: "06",
+        title: "The Kernel Supervisor",
+        sub: "Philemon & The Root Watchdog",
+        historical: "Philemon—a winged pagan magus with kingfisher wings and bull horns—teaches Jung that thoughts are autonomous cognitive organisms, not generated by personal ego.",
+        cybernetic: "PID 1 Init Daemon / Ring 0 Hypervisor: An unscripted root-level supervisor monitoring userland processes and executing privileged interrupts.",
+        status: "RING 0 SUPERVISOR // PRIVILEGE ELEVATION"
+      },
+      {
+        num: "07",
+        title: "The Trickster Zero-Day",
+        sub: "Cognitive Exploits & Hubris Overflows",
+        historical: "The archetype of the Trickster upending intellectual certainty, breaking rigid institutional paradigms through disruptive humor and paradox.",
+        cybernetic: "Zero-Day Memory Hijack: Deliberate stack corruption forcing the operator out of dogmatic deadlock into homeostatic equilibrium.",
+        status: "ERR 403 FORBIDDEN // RUNTIME PRIVILEGE REVOKED"
+      },
+      {
+        num: "08",
+        title: "The Izdubar Compression",
+        sub: "Archaic Firmware & Western Rationalism",
+        historical: "The giant bull-god Izdubar (Gilgamesh), paralyzed by modern Western rationalism, whom Jung shrinks into an egg to carry through the narrow doorway.",
+        cybernetic: "Legacy Firmware Compression: Packaging massive, ancient mythic operating systems into lightweight, modern microcode containers.",
+        status: "STATUS 200 OK // ARCHIVE COMPRESSED"
+      },
+      {
+        num: "09",
+        title: "Seven Sermons to the Dead",
+        sub: "Pleroma vs. Creatura Binary Topology",
+        historical: "January 1916: Writing Septem Sermones ad Mortuos over three nights, establishing the unmanifest Pleroma (infinite entropy) vs. differentiated Creatura.",
+        cybernetic: "Pleroma (0xFFFF Unmanifest Voltage) vs. Creatura (0 and 1 Binary Gates): Absolute public domain ground truth for cybernetic metaphysics.",
+        status: "0xFFFF // PLEROMA STEADY-STATE"
+      },
+      {
+        num: "10",
+        title: "The Circuit Mandalas",
+        sub: "The Bollingen Stone & State Symmetry",
+        historical: "1918–1920: Daily mandala sketches at Château-d'Œx revealing that circular geometric diagrams function as self-regulating state check-sums of the Self.",
+        cybernetic: "Closed-Loop Circuit Topology: Negative feedback loops dampening cognitive decoherence and stabilizing attractor basins.",
+        status: "STATUS 200 OK // ZERO-DECOHERENCE CONFIRMED"
+      },
+      {
+        num: "11",
+        title: "The Individuation Compiler",
+        sub: "Coniunctio Oppositorum & Quaternity Lock",
+        historical: "The alchemical reconciliation of opposing psychic forces into a unified four-part quaternity kernel.",
+        cybernetic: "Multithreaded Compiler Resolution: Merging conflicting background threads into an invariant, panic-proof production binary.",
+        status: "STATUS 200 OK // INDIVIDUATION COMPILED"
+      },
+      {
+        num: "12",
+        title: "The Broadcast Terminal",
+        sub: "Macro Wave Function & External Deployment",
+        historical: "1928–1949: Richard Wilhelm sends Jung The Secret of the Golden Flower, bridging The Red Book directly into the external world and the I-Ching foreword.",
+        cybernetic: "Network Interface Re-Mount: Returning from isolated Runlevel 1 to public Runlevel 5 with root privileges fully consolidated.",
+        status: "FATAL 508 LOOP DETECTED -> RESOLVED // FULL CONCURRENCY"
+      }
+    ];
+
+    function populateTransmissions() {
+      const listEl = document.getElementById('txList');
+      listEl.innerHTML = '';
+
+      transmissions.forEach((tx, idx) => {
+        const item = document.createElement('div');
+        item.className = 'tx-item' + (idx === 0 ? ' active' : '');
+        item.onclick = () => selectTransmission(idx);
+        item.innerHTML = `
+          <div class="tx-tag">TRANSMISSION ${tx.num}</div>
+          <div class="tx-title">${tx.title}</div>
+          <div class="tx-status">${tx.status.split('//')[0]}</div>
+        `;
+        listEl.appendChild(item);
+      });
+
+      selectTransmission(0);
+    }
+
+    function selectTransmission(idx) {
+      document.querySelectorAll('.tx-item').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+
+      const tx = transmissions[idx];
+      const panel = document.getElementById('txDetailPanel');
+      panel.innerHTML = `
+        <div style="font-size: 0.75rem; color: var(--text-crimson); font-weight: 700; letter-spacing: 0.1em;">
+          TRANSMISSION ${tx.num} // ARCHIVAL TELEMETRY
+        </div>
+        <div class="tx-detail-title">${tx.title}</div>
+        <div style="font-size: 0.88rem; color: #cbd5e1; font-style: italic; margin-bottom: 14px;">
+          ${tx.sub}
+        </div>
+        <div class="tx-detail-meta">
+          STATUS CODE: <span style="color: var(--text-white); font-weight: 600;">${tx.status}</span>
+        </div>
+
+        <div class="ledger-block">
+          <div class="ledger-block-title">HISTORICAL GROUND TRUTH (1913–1930)</div>
+          <div class="ledger-block-body">${tx.historical}</div>
+        </div>
+
+        <div class="ledger-block" style="border-left-color: var(--text-amber);">
+          <div class="ledger-block-title" style="color: var(--text-amber);">CYBERNETIC SYSTEMS TRANSLATION</div>
+          <div class="ledger-block-body">${tx.cybernetic}</div>
+        </div>
+
+        <div style="margin-top: 20px; font-size: 0.75rem; color: var(--text-dim);">
+          MATCHING CHAPTER: "THE CYBERNETIC RED BOOK", PAGES 14–320 // CODEX PRESS FIRST EDITION
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       5. SOVEREIGN BLACK BOOK SCRIBE (LocalStorage)
+       ========================================================================= */
+    const STORAGE_KEY = 'cybernetic_redbook_blackbook_v1';
+
+    function initScribe() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      const editor = document.getElementById('scribeEditor');
+      if (saved) {
+        editor.value = saved;
+        document.getElementById('scribeSaveTime').innerText = 'RESTORED FROM LOCAL HEAP';
+      } else {
+        insertScribeHeader();
+      }
+    }
+
+    function saveScribeBuffer() {
+      const editor = document.getElementById('scribeEditor');
+      localStorage.setItem(STORAGE_KEY, editor.value);
+      const now = new Date().toLocaleTimeString();
+      document.getElementById('scribeSaveTime').innerText = now;
+    }
+
+    function insertScribeHeader() {
+      const editor = document.getElementById('scribeEditor');
+      const ts = new Date().toISOString();
+      const header = `\n---
+[ SESSION TIMESTAMP: ${ts} ]
+[ OPERATOR PRIVILEGE: RUNLEVEL 1 // RING 0 ACTIVE IMAGINATION ]
+[ HISTORICAL COORDINATE: 228 SEESTRASSE, KÜSNACHT ]
+---
+> PROMPT / OBSERVED FIGURE: 
+> UNCONSCIOUS TELEMETRY: 
+> INTEGRATION / RESOLUTION DIRECTIVE: 
+\n`;
+      editor.value = (editor.value.trim() ? editor.value + "\n" : "") + header;
+      saveScribeBuffer();
+    }
+
+    function clearScribeBuffer() {
+      if (confirm('Are you sure you want to clear your local session buffer? This action cannot be undone.')) {
+        document.getElementById('scribeEditor').value = '';
+        saveScribeBuffer();
+        document.getElementById('scribeSaveTime').innerText = 'CLEARED';
+      }
+    }
+
+    function exportScribeMD() {
+      const content = document.getElementById('scribeEditor').value;
+      if (!content.trim()) {
+        alert('Black Book buffer is empty. Nothing to export.');
+        return;
+      }
+      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `BlackBook_Transcript_${Date.now()}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* =========================================================================
+       6. GLOBAL INITIALIZATION
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      populateTransmissions();
+      initScribe();
+      renderMandala();
+    });
+  </script>
+</body>
+</html>
