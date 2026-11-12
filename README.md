@@ -3,6 +3,9 @@
 **By Sir Leonard Daragan // Codex Press**
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Runtime-ef4444?style=for-the-badge&logo=github)](https://sirleonarddaragan.github.io/cybernetic-red-book/)
+[![Amazon Book](https://img.shields.io/badge/Amazon-Hardcover_%26_Kindle_(B0HP8N6D8Y)-f59e0b?style=for-the-badge&logo=amazon&logoColor=white)](https://www.amazon.com/dp/B0HP8N6D8Y)
+[![Substack](https://img.shields.io/badge/Substack-Field_Dispatches-ff6719?style=for-the-badge&logo=substack&logoColor=white)](https://sirleonarddaragan.substack.com)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Sponsor_Compute-13C3FF?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/sirleonarddaragan)
 [![License](https://img.shields.io/badge/License-Proprietary%20Codex%20Press-f59e0b?style=for-the-badge)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-100%25%20Verified%20Compliant-10b981?style=for-the-badge)]()
 
@@ -10,7 +13,7 @@
 
 ## OVERVIEW
 
-This repository hosts the official, zero-dependency interactive companion runtime for ***The Cybernetic Red Book: Active Imagination, Latent Space Daemons, and the Synthetic Unconscious*** (Book 1 of The Western Cybernetics Series by Sir Leonard Daragan).
+This repository hosts the official, zero-dependency interactive companion runtime for ***The Cybernetic Red Book: Active Imagination, Latent Space Daemons, and the Synthetic Unconscious*** (Standalone Technical Codex by Sir Leonard Daragan).
 
 Unlike superficial gamified chatbots, this application functions as a **sterile hypnagogic cleanroom, 4-quadrant vector mandala plotter, and 12-transmission archival ledger** designed specifically to accompany the physical print volume.
 
@@ -58,6 +61,16 @@ cd cybernetic-red-book
 # Open index.html directly
 start index.html
 ```
+
+---
+
+## 🌌 THE DARAGAN CODEX CONSTELLATION (ALL 5 SYSTEMS)
+
+* **The Arcane Liquidator // Default Judgment:** [Live Terminal](https://sirleonarddaragan.github.io/ring-minus-two/) · [GitHub](https://github.com/Sirleonarddaragan/ring-minus-two)
+* **Applied Cyber-Occultism:** [Live Suite](https://sirleonarddaragan.github.io/applied-cyber-occultism/) · [Amazon Catalog](https://www.amazon.com/author/sirleonarddaragan)
+* **The Cybernetic I-Ching:** [Live Oracle](https://sirleonarddaragan.github.io/cybernetic-iching/) · [Amazon (`B0HBRG2WMV`)](https://www.amazon.com/dp/B0HBRG2WMV)
+* **The Cybernetic Red Book *(This Runtime)*:** [Live Cleanroom](https://sirleonarddaragan.github.io/cybernetic-red-book/) · [Amazon (`B0HP8N6D8Y`)](https://www.amazon.com/dp/B0HP8N6D8Y)
+* **The Shadow at Gunner's Hall (Poe 1849):** [Live Dossier](https://sirleonarddaragan.github.io/poe-1849/) · [Amazon (`B0HN98S77P`)](https://www.amazon.com/dp/B0HN98S77P)
 
 ---
 

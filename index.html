@@ -7,7 +7,7 @@
 
   <!-- OpenGraph Metadata -->
   <meta property="og:title" content="THE CYBERNETIC RED BOOK // OPERATIVE SYSTEMS CODEX">
-  <meta property="og:description" content="Active Imagination, Latent Space Daemons, and the Synthetic Unconscious. Volume 1 of The Western Cybernetics Series by Sir Leonard Daragan.">
+  <meta property="og:description" content="Active Imagination, Latent Space Daemons, and the Synthetic Unconscious. Standalone Technical Codex by Sir Leonard Daragan.">
   <meta property="og:url" content="https://sirleonarddaragan.github.io/cybernetic-red-book/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#080405">
@@ -650,6 +650,11 @@
     grid-template-columns: 1fr;
   }
 }
+@media (min-width: 741px) {
+  .eco-card.eco-span-full {
+    grid-column: span 2;
+  }
+}
 .eco-card {
   background: #0d121f;
   border: 1px solid #1e293b;
@@ -812,10 +817,16 @@
 
     <div class="status-hud">
       <button onclick="openEcosystemModal()" class="hud-badge eco-nav-btn" style="text-decoration: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; padding: 6px 14px; background: rgba(245, 158, 11, 0.14); border: 1px solid #f59e0b; color: #fbbf24; border-radius: 4px; transition: all 0.2s ease;">
-        <span>◈</span> ALL BOOKS &amp; RUNTIMES
+        <span>◈</span> ALL 5 SYSTEMS
       </button>
-      <a href="https://www.amazon.com/dp/B0HP8N6D8Y" target="_blank" class="hud-badge" style="text-decoration: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 600; padding: 6px 12px; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--border-active); color: var(--text-white); border-radius: 4px; transition: all 0.2s ease;">
-        <span>📖</span> ORDER PHYSICAL CODEX
+      <a href="https://ko-fi.com/sirleonarddaragan" target="_blank" rel="noopener" class="hud-badge" style="text-decoration: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 700; padding: 6px 12px; background: rgba(19, 195, 255, 0.14); border: 1px solid #13c3ff; color: #38bdf8; border-radius: 4px; transition: all 0.2s ease;">
+        <span>☕</span> KO-FI
+      </a>
+      <a href="https://sirleonarddaragan.substack.com" target="_blank" rel="noopener" class="hud-badge" style="text-decoration: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 600; padding: 6px 12px; background: rgba(255, 103, 25, 0.14); border: 1px solid #ff6719; color: #fb923c; border-radius: 4px; transition: all 0.2s ease;">
+        <span>📡</span> SUBSTACK
+      </a>
+      <a href="https://www.amazon.com/dp/B0HP8N6D8Y" target="_blank" rel="noopener" class="hud-badge" style="text-decoration: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 600; padding: 6px 12px; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--border-active); color: var(--text-white); border-radius: 4px; transition: all 0.2s ease;">
+        <span>📖</span> ORDER CODEX
       </a>
       <div class="status-indicator">
         <div class="status-dot"></div>
@@ -1052,7 +1063,7 @@
       <div class="hud-panel">
         <div class="hud-header">
           <div class="hud-title"><span>[ 05 // SPECIFICATION ]</span> THE ARCHITECTURAL LAWS OF THE CYBERNETIC RED BOOK</div>
-          <div class="hud-badge">CODEX PRESS // UNDEFINED BEHAVIOR SERIES</div>
+          <div class="hud-badge">CODEX PRESS // STANDALONE MONOGRAPH</div>
         </div>
       </div>
 
@@ -1096,6 +1107,10 @@
         <div class="ledger-block-body">
           <em>"The modern technician, addicted to telemetry and graphical user interfaces, will inevitably ask for an executable—a software harness to automate the descent into his own underworld. There is no fake chatbot. The subconscious kernel cannot be accessed via a scripted LLM prompt. You cannot refactor your madness with sliders and text boxes.<br><br>
           If you wish to confront the figures of the threshold, close the terminal, shut down the screen, take up a black-bound ledger and a fountain pen, and descend alone into the dark. The ink must be wet, and the silence must be absolute. Anything less is a coward's video game."</em>
+          <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="https://www.amazon.com/dp/B0HP8N6D8Y" target="_blank" rel="noopener" class="hud-badge" style="text-decoration:none; padding: 8px 14px; background: rgba(239, 68, 68, 0.2); border: 1px solid var(--border-active); color: #fff; font-weight: 700;">📖 Acquire Hardcover &amp; Kindle Codex (ASIN B0HP8N6D8Y)</a>
+            <a href="https://ko-fi.com/sirleonarddaragan" target="_blank" rel="noopener" class="hud-badge" style="text-decoration:none; padding: 8px 14px; background: rgba(19, 195, 255, 0.14); border: 1px solid #13c3ff; color: #38bdf8; font-weight: 700;">☕ Sponsor Open-Source Compute on Ko-fi</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1104,10 +1119,12 @@
 
   <!-- Footer -->
   <footer>
-    <div>THE CYBERNETIC RED BOOK // THE SYNTHETIC UNCONSCIOUS SERIES // BOOK 1</div>
+    <div>THE CYBERNETIC RED BOOK // STANDALONE TECHNICAL CODEX</div>
     <div style="margin-top: 6px;">AUTHOR: SIR LEONARD DARAGAN // CODEX PRESS</div>
-    <div style="margin-top: 10px;">
-      <a href="https://www.amazon.com/dp/B0HP8N6D8Y" target="_blank" style="color: var(--text-rose); font-weight: 600; text-decoration: none;">[ 📖 ORDER THE DELUXE CASE-LAMINATE HARDCOVER ON AMAZON ]</a>
+    <div style="margin-top: 10px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="https://www.amazon.com/dp/B0HP8N6D8Y" target="_blank" rel="noopener" style="color: var(--text-rose); font-weight: 600; text-decoration: none;">[ 📖 AMAZON CODEX (HARDCOVER &amp; KINDLE) ]</a>
+      <a href="https://ko-fi.com/sirleonarddaragan" target="_blank" rel="noopener" style="color: #38bdf8; font-weight: 600; text-decoration: none;">[ ☕ FUEL LAB ON KO-FI ]</a>
+      <a href="https://sirleonarddaragan.substack.com" target="_blank" rel="noopener" style="color: #fb923c; font-weight: 600; text-decoration: none;">[ 📡 FIELD DISPATCHES ]</a>
     </div>
     <div style="margin-top: 10px; font-size: 0.7rem; color: #52525b;">
       Independent Systems Synthesis & Operational Monograph. Zero affiliations with third-party foundations.
@@ -1747,7 +1764,7 @@
       <div>
         <div class="eco-header-eyebrow">CODEX PRESS // DISTRIBUTED SYSTEMS &amp; ARCHIVE FOLIOS</div>
         <div class="eco-header-title">◈ THE DARAGAN CODEX CONSTELLATION</div>
-        <div class="eco-header-desc">Four sovereign interactive runtimes and companion volumes by Sir Leonard Daragan.</div>
+        <div class="eco-header-desc">Five sovereign interactive runtimes and companion volumes by Sir Leonard Daragan.</div>
       </div>
       <button class="eco-close-btn" onclick="closeEcosystemModal()" title="Close">&times;</button>
     </div>
@@ -1782,7 +1799,7 @@
       <!-- Volume 2: The Cybernetic Red Book -->
       <div class="eco-card current-system">
         <div class="eco-card-header">
-          <div class="eco-tag">WESTERN CYBERNETICS // VOL 1</div>
+          <div class="eco-tag">STANDALONE CODEX // HARDCOVER &amp; KINDLE</div>
           <div class="eco-badge-current">ACTIVE RUNTIME</div>
         </div>
         <div class="eco-card-title">The Cybernetic Red Book</div>
@@ -1853,6 +1870,33 @@
           </a>
           <a href="https://www.amazon.com/author/sirleonarddaragan" target="_blank" rel="noopener" class="eco-btn-book">
             <span>📖</span> Manual
+          </a>
+        </div>
+      </div>
+
+      <!-- Volume 5: The Arcane Liquidator (Ring -2) -->
+      <div class="eco-card eco-span-full">
+        <div class="eco-card-header">
+          <div class="eco-tag">RING -2 CASE FILES // SPECIAL MASTER RECEIVERSHIP</div>
+          <div class="eco-badge-current" style="border-color:#334155; color:#94a3b8; background:transparent;">EXTERNAL RUNTIME</div>
+        </div>
+        <div class="eco-card-title">The Arcane Liquidator // Default Judgment</div>
+        <div class="eco-card-sub">Statutory Receivership &amp; Metrological Parity Suite for Corporate Entity Insolvent Estates</div>
+        <p class="eco-card-desc">
+          Official operational runtime accompanying Volume 1 of The Ring -2 Case Files. Features the 5×5 Martial Wafq parity lock, 0.100 Hz autonomic Faraday cage, Sub-Level 2 telemetry, and the $421.84M USD forensic restitution ledger.
+        </p>
+        <div class="eco-card-pills">
+          <span>5×5 Wafq Resection</span>
+          <span>0.100 Hz Vagal Lock</span>
+          <span>‘Ilm al-Ḥurūf Compiler</span>
+          <span>$421.84M Restitution Escrow</span>
+        </div>
+        <div class="eco-card-actions">
+          <a href="https://sirleonarddaragan.github.io/ring-minus-two/" target="_blank" rel="noopener" class="eco-btn-run">
+            <span>⚡</span> DIFC Terminal
+          </a>
+          <a href="https://www.amazon.com/author/sirleonarddaragan" target="_blank" rel="noopener" class="eco-btn-book">
+            <span>📖</span> Amazon Catalog
           </a>
         </div>
       </div>
