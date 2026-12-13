@@ -3,7 +3,7 @@
 **By Sir Leonard Daragan // Codex Press**
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Runtime-ef4444?style=for-the-badge&logo=github)](https://sirleonarddaragan.github.io/cybernetic-red-book/)
-[![Amazon Book](https://img.shields.io/badge/Amazon-Hardcover_%26_Kindle_(B0HP8N6D8Y)-f59e0b?style=for-the-badge&logo=amazon&logoColor=white)](https://www.amazon.com/dp/B0HP8N6D8Y)
+[![Codex Press Edition](https://img.shields.io/badge/Codex_Press-Direct_Ebook_($9.99)-d6b260?style=for-the-badge)](https://codexpressbooks.com/books/the-cybernetic-red-book/)
 [![Substack](https://img.shields.io/badge/Substack-Field_Dispatches-ff6719?style=for-the-badge&logo=substack&logoColor=white)](https://sirleonarddaragan.substack.com)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Sponsor_Compute-13C3FF?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/sirleonarddaragan)
 [![License](https://img.shields.io/badge/License-Proprietary%20Codex%20Press-f59e0b?style=for-the-badge)](LICENSE)
@@ -67,10 +67,10 @@ start index.html
 ## 🌌 THE DARAGAN CODEX CONSTELLATION (ALL 5 SYSTEMS)
 
 * **The Arcane Liquidator // Default Judgment:** [Live Terminal](https://sirleonarddaragan.github.io/ring-minus-two/) · [GitHub](https://github.com/Sirleonarddaragan/ring-minus-two)
-* **Applied Cyber-Occultism:** [Live Suite](https://sirleonarddaragan.github.io/applied-cyber-occultism/) · [Amazon Catalog](https://www.amazon.com/author/sirleonarddaragan)
-* **The Cybernetic I-Ching:** [Live Oracle](https://sirleonarddaragan.github.io/cybernetic-iching/) · [Amazon (`B0HBRG2WMV`)](https://www.amazon.com/dp/B0HBRG2WMV)
-* **The Cybernetic Red Book *(This Runtime)*:** [Live Cleanroom](https://sirleonarddaragan.github.io/cybernetic-red-book/) · [Amazon (`B0HP8N6D8Y`)](https://www.amazon.com/dp/B0HP8N6D8Y)
-* **The Shadow at Gunner's Hall (Poe 1849):** [Live Dossier](https://sirleonarddaragan.github.io/poe-1849/) · [Amazon (`B0HN98S77P`)](https://www.amazon.com/dp/B0HN98S77P)
+* **Applied Cyber-Occultism:** [Live Suite](https://sirleonarddaragan.github.io/applied-cyber-occultism/) · [Codex Press](https://codexpressbooks.com/books/applied-cyber-occultism/)
+* **The Cybernetic I-Ching:** [Live Oracle](https://sirleonarddaragan.github.io/cybernetic-iching/) · [Codex Press](https://codexpressbooks.com/books/the-cybernetic-i-ching/)
+* **The Cybernetic Red Book *(This Runtime)*:** [Live Cleanroom](https://sirleonarddaragan.github.io/cybernetic-red-book/) · [Codex Press](https://codexpressbooks.com/books/the-cybernetic-red-book/)
+* **The Shadow at Gunner's Hall (Poe 1849):** [Live Dossier](https://sirleonarddaragan.github.io/poe-1849/) · [Codex Press](https://codexpressbooks.com/books/the-shadow-at-gunners-hall/)
 
 ---
 
